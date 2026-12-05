@@ -19,11 +19,10 @@ spec:
         - name: fetch
           image: alpine/git:latest
           env:
-            # A adapter si le projet est deplace dans un autre repo (ex. bigdata_project : CSV_PATH=data/...)
             - name: REPO_URL
-              value: https://github.com/ranyast/Big_Data_ING_5.git
+              value: https://github.com/ranyast/Projet_Big_Data_ING5.git
             - name: CSV_PATH
-              value: Projet/data/running_data_france_final.csv
+              value: data/running_data_france_final.csv
           command: ["sh", "-c"]
           args:
             - |

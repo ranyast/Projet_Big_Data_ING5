@@ -15,7 +15,7 @@
 |---|---|
 | Nom | `running_data_france_final.csv` — sessions de course d'athlètes français en 2020 |
 | URL | `(https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset?select=run_ww_2020_d.csv)` |
-| Licence | `<à compléter>` |
+| Licence | CC BY 4.0 (Attribution 4.0 International) — https://creativecommons.org/licenses/by/4.0/ |
 | Date de téléchargement | `11/11/2026` |
 | 1er Traitement | `Filtrer sur les Athlètes francais` |
 | 2ème traitement | `ne garder que 180 d'entre eux` |
@@ -35,7 +35,7 @@ Les coureurs les plus rapides sont-ils nécessairement les plus assidus ? Nous m
 
 ## Reproduction
 ```bash
-git clone <url-du-repo> && cd <repo>/Projet
+git clone https://github.com/ranyast/Projet_Big_Data_ING5.git && cd Projet_Big_Data_ING5
 pip install pandas pyarrow
 
 # 1. Dépôt du brut sur S3 (bronze)
@@ -50,60 +50,9 @@ PYTHONPATH=src python src/02_silver_to_gold.py
 # 4. Vérification indépendante (pandas, depuis le CSV brut, sans Spark)
 python src/03_verify_pandas.py data/running_data_france_final.csv
 ```
-- **Alternative k8s** pour l'étape 1 : `kubectl apply -f k8s/job-upload-raw.yaml` (remplacer `<COMPTE>/<REPO>` par le repo public).
+- **Alternative k8s** pour l'étape 1 : `kubectl apply -f k8s/job-upload-raw.yaml`.
 - **Figures et mesures du rapport** : `python src/04_figures.py local_out/gold/running/athletes.parquet report/figures`, `LOCAL_RUN=1 python src/05_benchmark.py data/running_data_france_final.csv <dossier_temp>` (pandas vs Spark, ×1 et ×100), puis `python report/build_report.py` (génère `report/rapport.pdf`, nécessite `matplotlib reportlab`).
 - **Relance** : chaque étape écrase sa sortie (`overwrite`), donc idempotente ; relancer à partir de l'étape en échec.
 - **Test local** (sans S3) : `export LOCAL_RUN=1` avant les étapes 2 et 3 ; sorties dans `local_out/`.
 - **Résultat attendu** : 176 athlètes actifs, Pearson ≈ 0,20, Spearman ≈ 0,19, vitesse moyenne par quartile de fréquence 10,79 / 10,44 / 10,78 / 11,30 km/h. L'étape 4 doit donner les mêmes valeurs.
 - Preuves d'exécution : `evidence/` (captures numérotées avec identifiant Onyxia et date).
-
-
-
-
-
-commande : 
-```bash
-$env:LOCAL_RUN = "1"
-$env:PYTHONPATH = "src"
-python src/01_bronze_to_silver.py
-
-```
-
-![alt text](image.png)
-
-```bash
-python src/02_silver_to_gold.py
-```
-![quartile](image-1.png)
-![pearson-spearman](image-2.png)
-
-```bash
-python src/03_verify_pandas.py data/running_data_france_final.csv
-```
-![vérification avec pandas](image-3.png)
-
-```bash
-Get-ChildItem -Recurse local_out\silver, local_out\gold | Select-Object FullName, Length
-```
-![option: coir les fichiers produits](image-4.png)
-
-
-CODE A LANCER SUR ONYXIA
-```bash
-sh src/00_upload_raw.sh
-PYTHONPATH=src python src/01_bronze_to_silver.py
-PYTHONPATH=src python src/02_silver_to_gold.py
-python src/03_verify_pandas.py data/running_data_france_final.csv
-aws s3 --profile default ls "s3://$LAB_BUCKET_NAME/" --recursive
-```
-
-
-
-ONYXIA 
-
-![alt text](image-5.png)
-![alt text](image-6.png)
-![alt text](image-7.png)
-
-
-![alt text](image-8.png)

@@ -73,8 +73,8 @@ def P(text, style=body):
 
 s = []
 s += [P("Fréquence des sessions et vitesse de course : les plus rapides sont-ils les plus assidus ?", h1),
-      P(f"Écosystème Big Data II — Groupe {TODO} — NOM1 Prénom1, NOM2 Prénom2 — "
-        f"Dépôt Git : {TODO}", small)]
+      P("Écosystème Big Data II — Groupe 3 — STITOU Ranya, LALLEMENT Antoine — "
+        "Dépôt Git : https://github.com/ranyast/Projet_Big_Data_ING5", small)]
 
 s += [P("1. Problématique et dataset", h2),
       P("<b>Question.</b> Les coureurs les plus rapides sont-ils nécessairement les plus assidus ? Pour chaque "
@@ -82,7 +82,9 @@ s += [P("1. Problématique et dataset", h2),
         "(km totaux / heures totales, donc pondérée par la durée), puis la corrélation (Pearson, Spearman), la "
         "vitesse par quartile de fréquence et le recouvrement entre « les plus rapides » et « les plus assidus »."),
       P(f"<b>Dataset</b> : <i>running_data_france_final.csv</i>, sessions de course d'athlètes français en 2020. "
-        f"Source / URL : {TODO} (Kaggle) ; licence : {TODO} ; téléchargé le {TODO}. Le fichier d'origine dépassait "
+        f"Source : Kaggle, <i>Long Distance Running Dataset</i> (mexwell), fichier <i>run_ww_2020_d.csv</i>, "
+        f"https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset ; licence : CC BY 4.0 ; "
+        f"téléchargé le 11/11/2026. Le fichier d'origine dépassait "
         f"5 Mo : il a été réduit ({TODO} méthode exacte). <b>Taille finale : 4,48 Mo</b>, 65 880 lignes, 9 colonnes, "
         "180 athlètes × 366 jours (une ligne par athlète et par jour, y compris les jours sans course).")]
 s += [table([
