@@ -14,14 +14,16 @@
 | | |
 |---|---|
 | Nom | `running_data_france_final.csv` — sessions de course d'athlètes français en 2020 |
-| URL | `(https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset?select=run_ww_2020_d.csv)` |
+| URL | https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset (fichier `run_ww_2020_d.csv`) |
 | Licence | CC BY 4.0 (Attribution 4.0 International) — https://creativecommons.org/licenses/by/4.0/ |
 | Date de téléchargement | `11/11/2026` |
-| 1er Traitement | `Filtrer sur les Athlètes francais` |
-| 2ème traitement | `ne garder que 180 d'entre eux` |
 | Taille | 4,48 Mo (65 880 lignes, 9 colonnes, 180 athlètes × 366 jours) |
 
-Le fichier d'origine a été **réduit** pour respecter la contrainte de 1 à 5 Mo du sujet : `<à compléter : méthode exacte, par ex. sous-échantillon de N athlètes>`.
+Le fichier d'origine (`run_ww_2020_d.csv`, monde entier) a été **réduit** avec pandas pour respecter la contrainte de 1 à 5 Mo du sujet, en deux étapes :
+1. **Filtre pays** : on ne garde que les lignes où `country` vaut `France` (comparaison sans casse ni espaces) → fichier intermédiaire de 21 Mo.
+2. **Échantillon d'athlètes** : tirage aléatoire d'1/5 des athlètes français uniques (`sample(..., random_state=42)`, graine fixe donc reproductible), puis conservation de **toutes** leurs lignes → 180 athlètes, 4,48 Mo.
+
+On échantillonne des athlètes entiers (et non des lignes) pour garder l'année complète de chaque athlète, ce qui est indispensable pour mesurer sa fréquence de sessions.
 
 ## Problématique
 Les coureurs les plus rapides sont-ils nécessairement les plus assidus ? Nous mesurons, par athlète, le nombre de sessions sur l'année et la vitesse moyenne (km totaux / heures totales), puis la corrélation (Pearson, Spearman) et la vitesse par quartile de fréquence.

@@ -84,8 +84,10 @@ s += [P("1. Problématique et dataset", h2),
       P(f"<b>Dataset</b> : <i>running_data_france_final.csv</i>, sessions de course d'athlètes français en 2020. "
         f"Source : Kaggle, <i>Long Distance Running Dataset</i> (mexwell), fichier <i>run_ww_2020_d.csv</i>, "
         f"https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset ; licence : CC BY 4.0 ; "
-        f"téléchargé le 11/11/2026. Le fichier d'origine dépassait "
-        f"5 Mo : il a été réduit ({TODO} méthode exacte). <b>Taille finale : 4,48 Mo</b>, 65 880 lignes, 9 colonnes, "
+        f"téléchargé le 11/11/2026. Le fichier d'origine (monde entier) dépassait "
+        f"5 Mo : il a été réduit avec pandas en deux étapes : (1) filtre <i>country</i> = France (21 Mo) ; (2) tirage "
+        f"aléatoire d'1/5 des athlètes français (graine fixe <i>random_state=42</i>, reproductible) en gardant "
+        f"<b>toutes</b> leurs lignes, pour conserver l'année complète de chaque athlète. <b>Taille finale : 4,48 Mo</b>, 65 880 lignes, 9 colonnes, "
         "180 athlètes × 366 jours (une ligne par athlète et par jour, y compris les jours sans course).")]
 s += [table([
     ["Colonne", "Type", "Rôle / remarque"],
