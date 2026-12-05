@@ -1,6 +1,6 @@
-"""Figures du rapport (PNG dans report/figures/), a partir de la table gold des athletes.
+"""Figures du rapport (PNG dans local_out/figures/), a partir de la table gold des athletes.
 
-Usage : python src/04_figures.py local_out/gold/running/athletes.parquet report/figures
+Usage : python src/04_figures.py local_out/gold/running/athletes.parquet local_out/figures
 Palette : slot 1 bleu, slot 2 orange (palette de reference dataviz, mode clair).
 """
 import os

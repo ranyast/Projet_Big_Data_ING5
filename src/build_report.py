@@ -1,5 +1,5 @@
-"""Genere report/rapport.pdf (4 pages max) avec reportlab.
-Usage : python report/build_report.py   (depuis Projet/, apres src/04_figures.py)
+"""Genere rapport.pdf (4 pages max, a la racine du depot) avec reportlab.
+Usage : python src/build_report.py   (depuis la racine, apres src/04_figures.py ... local_out/figures)
 """
 import copy
 import io
@@ -100,7 +100,7 @@ s += [table([
 ], [4.4, 1.7, 11.4])]
 
 s += [P("2. Pipeline, choix techniques et alternatives", h2),
-      Image("report/figures/fig2_pipeline.png", width=17.2 * cm, height=17.2 * cm * 0.28),
+      Image("local_out/figures/fig2_pipeline.png", width=17.2 * cm, height=17.2 * cm * 0.28),
       P("<b>Architecture médaillon (lab 05) sur le S3 Onyxia (lab 03).</b> <i>Bronze</i> : le CSV est déposé tel quel "
         "(<font face='DV-I'>aws s3 cp</font>, ou Job k8s <i>k8s/job-upload-raw.yaml</i>) ; il reste la source de vérité "
         "rejouable. <i>Silver</i> : PySpark (labs 06-07) type, nettoie et marque les anomalies sans rien supprimer de "
@@ -145,7 +145,7 @@ s += [P("3. Problèmes de qualité des données", h2),
       ], [7.4, 3.6, 6.5])]
 
 s += [P("4. Résultats et limites", h2),
-      Image("report/figures/fig1_resultats.png", width=17.2 * cm, height=17.2 * cm * 0.405),
+      Image("local_out/figures/fig1_resultats.png", width=17.2 * cm, height=17.2 * cm * 0.405),
       P("<b>Réponse : non, pas nécessairement.</b> Le lien existe mais est faible : Pearson <b>0,20</b> "
         "(p = 0,007), Spearman <b>0,19</b> (p = 0,010) sur 176 athlètes ; la fréquence n'explique que ~4 % de la "
         "variance de la vitesse (R² = 0,04) et chaque tranche de 100 sessions supplémentaires correspond à "
@@ -191,7 +191,7 @@ s += [P("6. Preuves d'exécution et initiatives", h2),
       P("<b>Initiatives</b> : mode d'exécution local (<i>LOCAL_RUN=1</i>) pour tester sans Onyxia ; vérification "
         "indépendante par pandas, puis par DuckDB ; mesures pandas / Spark / DuckDB à ×1 et ×100 ; contrôle par sexe "
         "et par âge ; Job Kubernetes pour l'upload ; figures et rapport reproductibles (<i>src/04_figures.py</i>, "
-        "<i>report/build_report.py</i>). Les temps de la section 2 ont été mesurés sur Onyxia ; "
+        "<i>src/build_report.py</i>). Les temps de la section 2 ont été mesurés sur Onyxia ; "
         "seule la mémoire de pandas (2,1 Go) provient d'une mesure en local.")]
 
 # --- Annexe : captures, a la meme echelle (largeur proportionnelle a la largeur en pixels) ---------
@@ -229,7 +229,7 @@ for scale in [round(1 - 0.02 * i, 2) for i in range(26)]:  # 1.00, 0.98, ... 0.5
     pages = build(copy.deepcopy(s) + annex(scale), io.BytesIO())
     if pages <= MAX_PAGES:
         break
-pages = build(copy.deepcopy(s) + annex(scale), "report/rapport.pdf")
-print(f"report/rapport.pdf : {pages} pages, captures a l'echelle {scale}")
+pages = build(copy.deepcopy(s) + annex(scale), "rapport.pdf")
+print(f"rapport.pdf : {pages} pages, captures a l'echelle {scale}")
 if pages > MAX_PAGES:
     print(f"ATTENTION : plus de {MAX_PAGES} pages, les pages en trop ne seront pas lues")
